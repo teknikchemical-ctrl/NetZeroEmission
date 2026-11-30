@@ -101,6 +101,7 @@ def build_long():
      ('Tabel 17 hlm. 66','Realisasi pengurangan: konversi gas ke siklus kombinasi',{2022:0.6,2023:1.1,2024:2.1},'MtCO2e','Gas ke siklus kombinasi'),
      ('Tabel 17 hlm. 66','Realisasi pengurangan: co-firing biomassa',{2022:0.6,2023:1.1,2024:1.8},'MtCO2e','Co-firing biomassa'),
      ('Tabel 17 hlm. 66','Realisasi pengurangan: total',{2022:6.0,2023:9.7,2024:12.7},'MtCO2e','Total'),
+     ('Tabel 17 hlm. 66','Target pengurangan: co-firing biomassa',{2023:0.6,2024:2.6},'MtCO2e','Target co-firing'),
      ('Tabel 17 hlm. 66','Target pengurangan: total',{2023:6.9,2024:10.8},'MtCO2e','Total target')]):
         for y,v in vals.items(): L.add(('pln',ind,y),SPL,D,lok,ind,v,thn,y,'Realisasi',kat,'R','Laporan perusahaan; Lingkup 3 memuat listrik IPP')
     for y,v in zip(range(2020,2061,5),[247,310,326,325,321,272,224,154,0]): L.add(('ared',y),SPL,D,'Gambar 7 hlm. 23 (dibaca dari gambar)','Jalur ARED: emisi Lingkup 1 sampai 3 pembangkitan',float(v),'MtCO2e per tahun',y,'ARED PLN','pembangkitan','R','Dibaca dari gambar; pemeriksaan kedua diminta; tanpa pensiun dini PLTU')

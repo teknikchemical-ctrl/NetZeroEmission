@@ -82,3 +82,32 @@ def drawing_xml(anchors):
               f'<xdr:xfrm><a:off x="0" y="0"/><a:ext cx="{cx}" cy="{cy}"/></xdr:xfrm><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/chart">'
               f'<c:chart xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" r:id="rId{n}"/></a:graphicData></a:graphic></xdr:graphicFrame><xdr:clientData/></xdr:oneCellAnchor>')
     return out+'</xdr:wsDr>'
+
+def bar_chart_xml(title,cat_ref,series,ytitle,xtitle='',horizontal=True,yfmt='#,##0',legend='b',fmt='#,##0.0',gap=50,overlap=None,ymin=None,ymax=None):
+    """Clustered bar (batang) chart. series: list of dict(val_ref,name_ref,name,color,labels=True). Categories are text cells (cat_ref)."""
+    sers=''
+    for k,sr in enumerate(series):
+        col=sr.get('color','2E75B6')
+        sers+=(f'<c:ser><c:idx val="{k}"/><c:order val="{k}"/>{_tx(sr.get("name_ref"),sr.get("name",""))}'
+               f'<c:spPr><a:solidFill><a:srgbClr val="{col}"/></a:solidFill><a:ln><a:noFill/></a:ln></c:spPr><c:invertIfNegative val="0"/>'
+               f'{_dlbls(sr.get("labels",True),sr.get("fmt",fmt),"outEnd",col)}{_cat(cat_ref,False)}'
+               f'<c:val><c:numRef><c:f>{escape(sr["val_ref"])}</c:f></c:numRef></c:val></c:ser>')
+    ov=f'<c:overlap val="{overlap}"/>' if overlap is not None else ''
+    sc='<c:scaling><c:orientation val="minMax"/>'+(f'<c:max val="{ymax}"/>' if ymax is not None else '')+(f'<c:min val="{ymin}"/>' if ymin is not None else '')+'</c:scaling>'
+    grid='<c:majorGridlines><c:spPr><a:ln w="6350"><a:solidFill><a:srgbClr val="D9D9D9"/></a:solidFill></a:ln></c:spPr></c:majorGridlines>'
+    axln='<c:spPr><a:ln w="9525"><a:solidFill><a:srgbClr val="7F7F7F"/></a:solidFill></a:ln></c:spPr>'
+    cpos,vpos=('l','b') if horizontal else ('b','l')
+    corient='maxMin' if horizontal else 'minMax'
+    vcross='max' if horizontal else 'autoZero'
+    catax=(f'<c:catAx><c:axId val="60010"/><c:scaling><c:orientation val="{corient}"/></c:scaling><c:delete val="0"/><c:axPos val="{cpos}"/>{_title(xtitle,900,True) if xtitle else ""}'
+           f'<c:numFmt formatCode="General" sourceLinked="0"/><c:majorTickMark val="out"/><c:minorTickMark val="none"/><c:tickLblPos val="low"/>{axln}{_txpr(900)}'
+           '<c:crossAx val="60020"/><c:crosses val="autoZero"/><c:auto val="1"/><c:lblAlgn val="ctr"/><c:lblOffset val="100"/><c:noMultiLvlLbl val="0"/></c:catAx>')
+    valax=(f'<c:valAx><c:axId val="60020"/>{sc}<c:delete val="0"/><c:axPos val="{vpos}"/>{grid}{_title(ytitle,900,True,rot=None if horizontal else "-5400000")}'
+           f'<c:numFmt formatCode="{escape(yfmt)}" sourceLinked="0"/><c:majorTickMark val="out"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/>{axln}{_txpr(900)}'
+           f'<c:crossAx val="60010"/><c:crosses val="{vcross}"/><c:crossBetween val="between"/></c:valAx>')
+    leg=f'<c:legend><c:legendPos val="{legend}"/><c:overlay val="0"/>{_txpr(900)}</c:legend>' if legend else ''
+    return ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+      f'<c:chartSpace {NS}><c:roundedCorners val="0"/><c:chart>{_title(title,1100,True)}<c:autoTitleDeleted val="0"/>'
+      f'<c:plotArea><c:layout/><c:barChart><c:barDir val="{"bar" if horizontal else "col"}"/><c:grouping val="clustered"/><c:varyColors val="0"/>{sers}<c:gapWidth val="{gap}"/>{ov}<c:axId val="60010"/><c:axId val="60020"/></c:barChart>{catax}{valax}<c:spPr><a:noFill/></c:spPr></c:plotArea>{leg}<c:plotVisOnly val="1"/><c:dispBlanksAs val="gap"/></c:chart>'
+      '<c:spPr><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill><a:ln w="9525"><a:solidFill><a:srgbClr val="BFBFBF"/></a:solidFill></a:ln></c:spPr>'
+      '<c:printSettings><c:headerFooter/><c:pageMargins b="0.75" l="0.7" r="0.7" t="0.75" header="0.3" footer="0.3"/><c:pageSetup/></c:printSettings></c:chartSpace>')
