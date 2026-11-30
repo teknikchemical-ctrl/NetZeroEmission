@@ -160,7 +160,7 @@ def G_Kesimpulan():
         col=1 if k%2==0 else 9; rw=top+(k//2)*25
         pos.append((chx,(col,rw-1,7800000,4600000)))
     sh.charts=pos; sh.width('A','A',3); sh.width('B','B',62); sh.width('C','K',16)
-    sh.f('A3',f'"Temuan utama: pensiun dini enam PLTU menghilangkan "&{fm("D"+str(f4+6),"0.0")}&" MtCO2 ("&{pc("I"+str(f4+6))}&" selisih energi 2030) dan mengurangi energi batubara "&{fm("E"+str(f4+6),"0")}&" TWh; sisa CM1 yang tertunda "&{fm(P+"!C56","0")}&" sampai "&{fm(P+"!D56","0")}&" MtCO2e."','txt')
+    sh.f('A3',f'"Temuan utama: pensiun dini enam PLTU menghilangkan "&{fm("D"+str(f4+6),"0.0")}&" MtCO2 ("&{pc("I"+str(f4+6))}&" selisih energi 2030) dan mengurangi energi batubara "&{fm("E"+str(f4+6),"0")}&" TWh; sisa CM1 yang tertunda "&{fm(P+"!G56","0")}&" sampai "&{fm(P+"!H56","0")}&" MtCO2e."','txt')
     sh.A=A; sh.charts_n=len(charts)
     return sh,A
 def K_Kesimpulan(g,A):
@@ -188,15 +188,15 @@ def K_Kesimpulan(g,A):
         r=7+i; sh.n(f'B{r}',i+1,'n0'); sh.f(f'C{r}',txt,'txt'); sh.t(f'D{r}',base,'txtt'); sh.t(f'E{r}',lim,'txtt')
     r=7+len(concl)+2
     sh.t(f'B{r}','Tabel 132.B. Angka kunci','tbl'); r+=1
-    for c,t in zip('BCDE',['Butir','Nilai','Satuan','Sumber']): sh.t(f'{c}{r}',t,'hdr')
+    for c,t in zip('BCDE',['No','Butir','Nilai','Satuan dan sumber']): sh.t(f'{c}{r}',t,'hdr')
     keys=[('Selisih energi 2030',f'{CS_}!D11','MtCO2e','C_Solusi_2030'),('Selisih FOLU 2030',f'{CS_}!D18','MtCO2e','C_Solusi_2030'),
           ('Pensiun dini resmi (CM2)',f'{P_}!G14','MtCO2e','P_Portofolio'),('Pensiun dini enam PLTU (studi)',rof('D',6),'MtCO2','G_Kesimpulan'),
           ('Energi batubara berkurang, enam PLTU',rof('E',6),'TWh','G_Kesimpulan'),('Persen selisih energi, enam PLTU (bruto)',rof('I',6),'fraksi','G_Kesimpulan'),
           ('Persen selisih energi, enam PLTU (netto, diganti gas)',rof('J',6),'fraksi','G_Kesimpulan'),('Sisa CM1 belum terkirim, rendah',f'{P_}!G56','MtCO2e','P_Portofolio'),('Sisa CM1 belum terkirim, tinggi',f'{P_}!H56','MtCO2e','P_Portofolio'),
           ('Selisih nyata indikatif, rendah',f'{P_}!G57','MtCO2e','P_Portofolio'),('Selisih nyata indikatif, tinggi',f'{P_}!H57','MtCO2e','P_Portofolio'),('Emisi aktual TJB 5 dan 6',"S_CCS_TJB!C49",'MtCO2','S_CCS_TJB (ERIA Tabel 4.1)')]
     for i,(lab,f,u,so) in enumerate(keys):
-        rr=r+1+i; sh.t(f'B{rr}',lab); sh.f(f'C{rr}',f,'pcl' if u=='fraksi' else 'n1l'); sh.t(f'D{rr}',u); sh.t(f'E{rr}',so)
-    sh.width('A','A',3); sh.width('B','B',44); sh.width('C','C',130); sh.width('D','D',34); sh.width('E','E',70)
+        rr=r+1+i; sh.n(f'B{rr}',i+1,'n0'); sh.t(f'C{rr}',lab,'txtt'); sh.f(f'D{rr}',f,'pcl' if u=='fraksi' else 'n1l'); sh.t(f'E{rr}',u+'; sumber: '+so,'txtt')
+    sh.width('A','A',3); sh.width('B','B',6); sh.width('C','C',112); sh.width('D','D',34); sh.width('E','E',68)
     sh.f('A3',f'"Temuan utama: selisih 2030 "&{fm(CS_+"!D11+"+CS_+"!D18","0")}&" MtCO2e; pensiun dini enam PLTU menurunkan "&{pc(rof("I",6))}&" selisih energi (bruto); keterlambatan CM1 menambah "&{fm(P_+"!G56","0")}&" sampai "&{fm(P_+"!H56","0")}&" MtCO2e."','txt')
     return sh
 def make():

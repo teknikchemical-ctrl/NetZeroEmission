@@ -16,8 +16,51 @@ class Sheet:
     def blank(s,ref,style='txt'): s.cells[ref]=('b',None,S[style] if isinstance(style,str) else style)
     def width(s,c1,c2,w): s.widths[(c1,c2)]=w
     def formula_refs(s): return [r for r,(k,_,_) in s.cells.items() if k=='f']
+    def _colw(s):
+        w={}
+        for (a,b),v in s.widths.items():
+            for i in range(CI(a),CI(b)+1): w[i]=v
+        return w
+    def _polish(s,cache):
+        """Gaya judul seperti lembar asli: A1 spanduk hitam, A2 deskripsi dan A3 temuan utama digabung melintasi kolom dengan tinggi sesuai isi; tinggi baris untuk sel teks berlipat."""
+        import math
+        maxc=max(CI(re.match(r'([A-Z]+)',r).group(1)) for r in s.cells) if s.cells else 1
+        end=min(max(maxc,6),11); w=s._colw(); gw=lambda c: w.get(c,8.43)
+        tot=sum(gw(i) for i in range(1,end+1))
+        if 'A1' in s.cells:
+            k,v,st=s.cells['A1']; s.cells['A1']=(k,v,34)
+            for i in range(2,end+1): s.cells.setdefault(f'{CL(i)}1',('b',None,34))
+            s.heights.setdefault(1,24)
+        extra=[]
+        for r,sty,minh,cpu in ((2,35,15.75,1.25),(3,47,36,1.05)):
+            ref=f'A{r}'
+            if ref in s.cells:
+                k,v,st=s.cells[ref]; s.cells[ref]=(k,v,sty); extra.append(f'A{r}:{CL(end)}{r}')
+                txt=v if k=='t' else (cache.get((s.name,ref)) if cache else None)
+                n=len(txt) if isinstance(txt,str) else 200
+                lines=max(1,math.ceil(n/(tot*cpu)))
+                s.heights.setdefault(r,max(minh,round(lines*13.2+3,1)))
+        wrap={S['txt'],S['txtt'],S['hdr'],S['note']}
+        need={}; occ={}
+        for ref in s.cells:
+            m=re.match(r'([A-Z]+)(\d+)$',ref); occ.setdefault(int(m.group(2)),set()).add(CI(m.group(1)))
+        for ref,(k,v,st) in s.cells.items():
+            if st not in wrap: continue
+            m=re.match(r'([A-Z]+)(\d+)$',ref); c=CI(m.group(1)); r=int(m.group(2))
+            if r<=3: continue
+            txt=v if k=='t' else (cache.get((s.name,ref)) if cache else None)
+            if not isinstance(txt,str) or len(txt)<8: continue
+            width=gw(c)
+            if st==S['note'] and c<end and not any(x>c for x in occ.get(r,())):
+                width=sum(gw(i) for i in range(c,end+1)); extra.append(f'{CL(c)}{r}:{CL(end)}{r}')
+            lines=math.ceil(len(txt)*1.0/(width*1.1))
+            need[r]=max(need.get(r,1),lines)
+        for r,l in need.items():
+            if l>1: s.heights.setdefault(r,min(300,round(l*12.6+3,1)))
+        return extra
     def xml(s,cache=None,drawing=True):
         cache=cache or {}
+        pol=s._polish(cache)
         rows={}
         for ref,(k,v,st) in s.cells.items():
             m=re.match(r'([A-Z]+)(\d+)$',ref); c,r=m.group(1),int(m.group(2))
@@ -42,6 +85,7 @@ class Sheet:
                 end=c0+9
                 if all(not (rr==r0 and c0<CI(re.match(r'([A-Z]+)',x).group(1))<=end) for x in s.cells for rr in [int(re.search(r'(\d+)$',x).group(1))]):
                     extra.append(f'{ref}:{CL(end)}{r0}')
+        extra=list(extra)+pol
         merges=list(s.merges)+[e for e in extra if e not in s.merges]
         return sheet_xml(body,cols,f'A1:{CL(maxc)}{maxr}',merges=merges,tab=s.tab)
 def compute_cache(path,sheets):

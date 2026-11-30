@@ -7,12 +7,14 @@ def num(ref,s,v): return f'<c r="{ref}" s="{s}" t="n"><v>{v}</v></c>'
 def fml(ref,s,f,v):
     if isinstance(v,str): return f'<c r="{ref}" s="{s}" t="str"><f aca="false">{escape(f)}</f><v>{escape(v)}</v></c>'
     return f'<c r="{ref}" s="{s}" t="n"><f aca="false">{escape(f)}</f><v>{v}</v></c>'
-def row(r,cells,ht=None): return f'<row r="{r}" {RA}'+(f' ht="{ht}"' if ht else '')+'>'+''.join(cells)+'</row>'
+def row(r,cells,ht=None):
+    ra=RA.replace('customHeight="false"','customHeight="true"') if ht else RA
+    return f'<row r="{r}" {ra}'+(f' ht="{ht}"' if ht else '')+'>'+''.join(cells)+'</row>'
 def sheet_xml(rows,cols,dim,merges=(),tab='FF1BAF7A',extra=''):
     m=f'<mergeCells count="{len(merges)}">'+''.join(f'<mergeCell ref="{x}"/>' for x in merges)+'</mergeCells>' if merges else ''
     return ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
-      f'<sheetPr><tabColor rgb="{tab}"/></sheetPr><dimension ref="{dim}"/><sheetViews><sheetView showGridLines="true" workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="12.8"/>'
-      +cols+'<sheetData>'+''.join(rows)+'</sheetData>'+m+'<pageMargins left="0.75" right="0.75" top="1" bottom="1" header="0.5" footer="0.5"/>'+extra+'</worksheet>')
+      f'<sheetPr><tabColor rgb="{tab}"/><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="{dim}"/><sheetViews><sheetView showGridLines="true" workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="12.8"/>'
+      +cols+'<sheetData>'+''.join(rows)+'</sheetData>'+m+'<pageMargins left="0.75" right="0.75" top="1" bottom="1" header="0.5" footer="0.5"/><pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/>'+extra+'</worksheet>')
 def shift_rows(s,start,by):
     i=s.find(f'<row r="{start}"')
     if i<0: return s
