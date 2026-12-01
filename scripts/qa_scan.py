@@ -20,7 +20,7 @@ for s in doc.Sheets:
             for cc in range(a.StartColumn,a.EndColumn+1):
                 fml=s.getCellByPosition(cc,rr).Formula
                 if 'NA()' not in fml and 'IFERROR' not in fml: n+=1
-    if n: bad[s.name]=n
+    if n: bad[s.Name]=n
 nsh=doc.Sheets.Count; doc.close(True)
 wb=openpyxl.load_workbook(f,read_only=True,data_only=True); q=''
 for row in wb['Q_Portofolio'].iter_rows(values_only=True):

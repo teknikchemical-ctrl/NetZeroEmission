@@ -8,6 +8,13 @@ spec=importlib.util.spec_from_file_location('ds21','/home/user/NetZeroEmission/s
 fm=lambda ref,f='0.0': f'SUBSTITUTE(TEXT({ref},"{f}"),".",",")'
 pc=lambda ref: f'SUBSTITUTE(TEXT({ref}*100,"0"),".",",")&" persen"'
 P='P_Portofolio'; CS='C_Solusi_2030'
+spec12=importlib.util.spec_from_file_location('xm24','/home/user/NetZeroEmission/scripts/12_build_model_X.py'); xm24=importlib.util.module_from_spec(spec12); _a=sys.argv; sys.argv=['x']; spec12.loader.exec_module(xm24); sys.argv=_a
+_pen=xm24.extend_pensiun(xm24.S_Pensiun())
+def pen_row(label):
+    rows=[int(k[1:]) for k,(kind,v,st) in _pen.cells.items() if k.startswith('B') and kind=='t' and v==label]
+    assert rows,label; return max(rows)
+PD_LAB=['JETP CIPP skenario utama','JETP CIPP sensitivitas','Pensiun resmi CM2 (D_Solusi_Kuantif)','Jalur phase-down 2060 (C_Phasedown_Unit)','Jalur phase-down 2050','Jalur phase-down 2045','Enam PLTU prioritas (Fadiilah dan Dye 2026)']
+PD_ROWS=[pen_row(l) for l in PD_LAB]
 def G_Kesimpulan():
     L=m21.build_long(); ds=m21.D_Data_Struktur(L); r0=ds.rng[0]
     cell=lambda key: f"D_Data_Struktur!G{r0+L.key[key]}"
@@ -62,7 +69,7 @@ def G_Kesimpulan():
     hr,f3,l3=ctab('Tabel 133.D. Persen selisih 2030 yang tertutup menurut tahap (rendah dan tinggi)',['Rendah','Tinggi'],rows,['pc','pc'])
     bars('Gambar 133.3. Persen selisih 2030 yang tertutup menurut tahap solusi: energi dan FOLU (P_Portofolio; rendah dan tinggi)',hr,f3,l3,'CD',['Rendah','Tinggi'],['2E75B6','C00000'],'Persen selisih',fmt='0%',yfmt='0%')
     # ---- T4 pensiun PLTU
-    pd=[('JETP CIPP skenario utama (0 GW)',107),('JETP CIPP sensitivitas (5,2 GW)',108),('Pensiun resmi CM2 (36 Mt)',109),('Jalur phase-down 2060',110),('Jalur phase-down 2050',111),('Jalur phase-down 2045',112),('Enam PLTU prioritas (Fadiilah dan Dye)',113)]
+    pd=[('JETP CIPP skenario utama (0 GW)',PD_ROWS[0]),('JETP CIPP sensitivitas (5,2 GW)',PD_ROWS[1]),('Pensiun resmi CM2 (36 Mt)',PD_ROWS[2]),('Jalur phase-down 2060',PD_ROWS[3]),('Jalur phase-down 2050',PD_ROWS[4]),('Jalur phase-down 2045',PD_ROWS[5]),('Enam PLTU prioritas (Fadiilah dan Dye)',PD_ROWS[6])]
     rows=[]
     for lab,sr in pd:
         rows.append((lab,[f'S_Pensiun_Dini!C{sr}',f'S_Pensiun_Dini!D{sr}',f'D{{r}}/{A["ef"]}',f'E{{r}}/{A["coal"]}',f'E{{r}}/({A["hrs"]}/1000)',f'D{{r}}-E{{r}}*{A["gas"]}',f'D{{r}}/{A["gap"]}',f'H{{r}}/{A["gap"]}',f'{A["coale"]}-D{{r}}']))
@@ -178,10 +185,10 @@ def K_Kesimpulan(g,A):
      (f'"Pensiun dini PLTU adalah pengungkit energi terbesar yang bersumber: resmi "&{fm(P_+"!G14","0.0")}&" Mt ("&{pc(P_+"!M14")}&" selisih); enam PLTU prioritas "&{fm(rof("D",6),"0.0")}&" Mt ("&{pc(rof("I",6))}&"). Energi batubara berkurang "&{fm(rof("E",6),"0")}&" TWh ("&{pc(rof("F",6))}&" pembangkitan batubara ARED 2030)."','G_Kesimpulan Tabel 133.E; S_Pensiun_Dini','Basis emisi 2023 dianggap tetap sampai 2030; unit pensiun menurut studi Fadiilah dan Dye.'),
      (f'"Bila energi yang hilang diganti gas (intensitas rata-rata ARED), pengurangan netto enam PLTU turun dari "&{fm(rof("D",6),"0.0")}&" ke "&{fm(rof("H",6),"0.0")}&" Mt ("&{pc(rof("J",6))}&" selisih); bila diganti surya, dibutuhkan sekitar "&{fm(rof("G",6),"0")}&" GW."','G_Kesimpulan Tabel 133.E','Pengganti bersifat asumsi (A); dispatch dan faktor marginal per sistem belum ada.'),
      (f'"Jalur phase-down 2060, 2050, dan 2045 mengurangi "&{fm(rof("D",3),"0")}&", "&{fm(rof("D",4),"0")}&", dan "&{fm(rof("D",5),"0")}&" Mt sampai 2030 ("&{pc(rof("I",3))}&", "&{pc(rof("I",4))}&", "&{pc(rof("I",5))}&" selisih), sedangkan JETP CIPP skenario utama tidak memensiunkan PLTU sebelum 2030 ("&{fm(rof("D",0),"0")}&" Mt)."','G_Kesimpulan Tabel 133.E; S_Pensiun_Dini Tabel 122.H','Perbedaan jalur adalah temuan antar studi, bukan kesalahan data.'),
-     ('"CCS Tanjung Jati B (13 Mt) dan pensiun enam PLTU bertumpuk pada unit yang sama: emisi aktual unit 5 dan 6 "&'+fm('S_CCS_TJB!C49','0.0')+'&" Mt (ERIA Tabel 4.1) sejalan dengan desain ERIA; pilih salah satu atau hitung campuran dengan daftar unit terbarui."','S_CCS_TJB; K167','Biaya CCS per ton dihindari belum tersedia (hanya biaya tangkap).'),
+     ('"CCS Tanjung Jati B (13 Mt) dan pensiun enam PLTU bertumpuk pada unit yang sama: emisi aktual unit 5 dan 6 "&'+fm('S_CCS_TJB!C49','0.0')+'&" Mt (ERIA Tabel 4.1) sejalan dengan desain ERIA; pilih salah satu atau hitung campuran dengan daftar unit terbarui."','S_CCS_TJB; K167; K172','Biaya CCS per ton dihindari: 106 sampai 160 USD per t pada diskonto 10 persen (K172, hitungan AC dengan penalti energi asumsi); pada emisi langsung CCS menghindari lebih banyak CO2 daripada pensiun bila energi diganti gas (surya atau panas bumi membalik urutan).'),
      (f'"Pelaksanaan CM1 terlambat: sisa yang belum terkirim "&{fm(P_+"!G56","0")}&" sampai "&{fm(P_+"!H56","0")}&" MtCO2e (efisiensi "&{fm(P_+"!G6","0")}&", co-firing "&{fm(P_+"!G7","0.0")}&", hutan tanaman "&{fm(P_+"!G9","0")}&" Mt); selisih nyata indikatif menjadi "&{fm(P_+"!G57","0")}&" sampai "&{fm(P_+"!H57","0")}&" MtCO2e."','P_Portofolio Bagian 1 dan 3; G_Kesimpulan Tabel 133.G','Kemajuan memakai data terakhir yang berbeda tahunnya (2017 sampai 2026).'),
      (f'"Co-firing biomassa: realisasi PLN 1,8 Mt (2024) terhadap target 11 Mt (2030) berarti kenaikan "&{fm(G+"!"+A["cof_need"],"0.0")}&" Mt per tahun dibutuhkan, sekitar "&{fm(G+"!"+A["cof_ratio"],"0.0")}&" kali laju terakhir; bila tertahan pada 2024, sisa "&{fm(G+"!"+A["cof_gap"],"0.0")}&" Mt. Efisiensi: kenaikan "&{fm(G+"!"+A["eff_need"],"0")}&" Mt per tahun dibutuhkan 2026 ke 2030."','G_Kesimpulan Tabel 133.H dan 133.I','Garis kebutuhan adalah hitungan sederhana, bukan prakiraan.'),
-     (f'"Biaya tahunan tengah lapis B energi USD "&{fm(P_+"!G53")}&" miliar (surya sisa USD "&{fm(P_+"!G54")}&" miliar); efisiensi bernilai negatif (hemat) karena biaya per ton negatif."','P_Portofolio Bagian 3','Koreksi CCS diterapkan (K147: 63,7 sampai 72,4 USD per t untuk 13 Mt, bukan 92,6). Biaya pensiun dini (K158: 13,5 dibanding 32 sampai 40 USD per t) masih satu nilai di judul; rentang menyusul.'),
+     (f'"Biaya tahunan tengah lapis B energi USD "&{fm(P_+"!G53")}&" miliar (surya sisa USD "&{fm(P_+"!G54")}&" miliar); efisiensi bernilai negatif (hemat) karena biaya per ton negatif."','P_Portofolio Bagian 3','Dua koreksi diterapkan: CCS (K147: 63,7 sampai 72,4 USD per t tertangkap untuk 13 Mt, bukan 92,6; per ton dihindari dengan diskonto 10 persen 106 sampai 116, K172) dan pensiun dini (K158: rentang 13,5 sampai 32 USD per t, IESR 31 sampai 40 sebagai sensitivitas).'),
      ('"Studi lain sebagai pembanding: jalur ARED PLN memuncak 326 MtCO2e pada 2030 tanpa pensiun dini PLTU; RUPTL ARED 348 dan RE Base 354 Mt; JETP batas 250 Mt (lihat G_Data_Sumber)."','G_Data_Sumber Gambar 131.13','Cakupan berbeda; status E; tidak dijumlahkan dengan CM1 atau CM2.'),
      ('"Celah yang belum bisa dijawab: migas (inventaris, metana, biaya), alokasi per aksi 2060, biaya CCS per ton dihindari, biaya efisiensi per tCO2, dan pemeriksaan kedua oleh orang lain."','A_Kesiapan_Solusi; RESEARCH_Log_Cabang_Codex','Dicatat sebagai pekerjaan riset tim, bukan diisi estimasi.')]
     for i,(txt,base,lim) in enumerate(concl):

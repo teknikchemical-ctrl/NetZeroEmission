@@ -76,7 +76,7 @@ def single(name,nomor,label,rowC,desc,params_rows,srcrows,extra_inputs,chart_tit
     return sh
 def S_Pensiun():
     return single('S_Pensiun_Dini',122,'pensiun dini PLTU',30,
-      'Lapis resmi (CM2, 36 Mt) dan turunan (enam PLTU, bagian tambahan 57,5 Mt). Pengurangan emisi = emisi unit yang dipensiunkan; dibandingkan beberapa sumber bersumber. Biaya dari C_Solusi_2030 (13,49 USD per tCO2). Hanya angka bersumber dan hitungan sederhana.',
+      'Lapis resmi (CM2, 36 Mt) dan turunan (enam PLTU, bagian tambahan 57,5 Mt). Pengurangan emisi = emisi unit yang dipensiunkan; dibandingkan beberapa sumber bersumber. Biaya dari C_Solusi_2030 (13,49 sampai 32 USD per tCO2; K158). Hanya angka bersumber dan hitungan sederhana.',
       [60,61,62,63,64,65,66],
       [('Resmi CM2: pensiun dini (D_Solusi_Kuantif)','C_Solusi_2030!E30','C_Solusi_2030!F30','MtCO2e','P','C_Solusi_2030 B1','n2l'),
        ('Turunan: enam PLTU, CO2 dihindari (Fadiilah dan Dye 2026)','D_Teknis_Opsi!F61','D_Teknis_Opsi!F61','MtCO2e (basis emisi 2023)','R','D_Teknis_Opsi baris 61','n2l'),
@@ -96,6 +96,8 @@ def S_Pensiun():
        ('etp6','ETP: kompensasi enam kelompok aset kandidat (Suralaya 1 sampai 8, Cilacap 1 dan 2, Paiton 5 dan 6, Lontar 1 sampai 3), pada tahun pensiun',2474.27,'USD juta','E','jumlah baris CSV ETP; tiga baris bernilai nol sesuai studi (Suralaya 1 sampai 4, 5 sampai 7, Paiton 5 dan 6)','in'),
        ('etp6pv','ETP: enam kelompok aset, nilai kini 2022',1701.41,'USD juta','E','berkas CSV yang sama','in'),
        ('etp6c','Cakupan: enam kelompok ETP berisi sebagian unit enam stasiun; tidak dibagi dengan 93,52 Mt (cakupan dan periode berbeda)',14420,'MW (25 unit GEM)','E','data/PADANAN_PENSIUN_PLTU_ETP_FADIILAH.csv; artikel 14.310 MW','in'),
+       ('cost_hi','Biaya bersih pensiun, tinggi (USD per tCO2): kompensasi Ombilin','C_Solusi_2030!H30','USD per tCO2','AC','C_Solusi_2030 B1 (K158 diterapkan: 140,8 dibagi 4,4 = 32)','link'),
+       ('ann_hi','Biaya tahunan resmi, tinggi: pengurangan x biaya tinggi (USD juta per tahun)','C_Solusi_2030!E30*{cost_hi}','USD juta per tahun','AC','hitungan sederhana','calc'),
        ('omb_r','Kompensasi Ombilin dibagi biaya turunan C_Solusi B1','{omb_c}/{cost}','fraksi','AC','hitungan sederhana; di atas 1 berarti biaya ETP lebih tinggi','calc')],
       'Pensiun dini PLTU')
 def S_CCS():
@@ -131,7 +133,16 @@ def S_CCS():
        ('sg_pen','Sugito dkk. 2025: penalti daya CCS, simulasi 2 x 315 MW (630 ke 436 MW)',0.308,'fraksi','E','Sugito dkk. 2025 Tabel 5','in'),
        ('sg_c','Sugito dkk. 2025: biaya tangkap',51.8,'USD per tCO2 tertangkap','E','Sugito dkk. 2025 Tabel 6 (hanya tangkap; K159)','in'),
        ('sg_cx','Sugito dkk. 2025: CAPEX CCS',334.4,'USD juta','E','Sugito dkk. 2025 Tabel 6','in'),
-       ('sg_l','Sugito dkk. 2025: kenaikan LCOE',35.5,'USD per MWh','E','Sugito dkk. 2025 Tabel 6','in')],
+       ('sg_l','Sugito dkk. 2025: kenaikan LCOE',35.5,'USD per MWh','E','Sugito dkk. 2025 Tabel 6','in'),
+       ('capA','ERIA: CAPEX total dua unit, rute A (kapal dan pipa darat)',5736.8,'USD juta','R','ERIA 2025 Tabel 5.11','in'),
+       ('capB','ERIA: CAPEX total dua unit, rute B (pipa)',8953.6,'USD juta','R','ERIA 2025 Tabel 5.12','in'),
+       ('totA','ERIA: CAPEX ditambah OPEX 25 tahun, rute A',20687.2,'USD juta','R','ERIA 2025 Tabel 5.9 sampai 5.12','in'),
+       ('totB','ERIA: CAPEX ditambah OPEX 25 tahun, rute B',23525.5,'USD juta','R','ERIA 2025 Tabel 5.9 sampai 5.12','in'),
+       ('disc','Diskonto analitis untuk biaya tahunan setara (asumsi terbuka)',0.10,'fraksi','A','asumsi tim (K172); ERIA memakai total tak didiskonto','in'),
+       ('anuA','Biaya tahunan setara rute A, 25 tahun','{capA}*{disc}/(1-(1+{disc})^(-25))+({totA}-{capA})/25','USD juta per tahun','AC','hitungan sederhana (CAPEX anuitas ditambah OPEX rata-rata)','calc'),
+       ('anuB','Biaya tahunan setara rute B, 25 tahun','{capB}*{disc}/(1-(1+{disc})^(-25))+({totB}-{capB})/25','USD juta per tahun','AC','hitungan sederhana','calc'),
+       ('avA','Biaya per tCO2 DIHINDARI rute A, 25 tahun (tangkap 95 persen pada emisi aktual, penalti 1 Mt)','{anuA}/({cap_act}-1)','USD per tCO2','AC','K172; p = 1 Mt adalah asumsi (A) sampai neraca energi lengkap','calc'),
+       ('avB','Biaya per tCO2 DIHINDARI rute B, 25 tahun (idem)','{anuB}/({cap_act}-1)','USD per tCO2','AC','K172','calc')],
       'CCS TJB')
 def S_Cofiring():
     return single('S_Cofiring',124,'co-firing biomassa',27,
