@@ -101,3 +101,6 @@ Atas permintaan: model yang merinci kesimpulan utama, grafik batang perbandingan
 ## 13. Penyempurnaan tampilan (30 November 2026)
 - Semua lembar bikinan model (B_, P_, G_, S_, K_, D_ baru) kini bergaya seperti lembar asli: A1 spanduk hitam, A2 deskripsi dan A3 temuan utama digabung melintasi kolom dengan tinggi sesuai isi (sebelumnya satu baris panjang yang meluber), tinggi baris otomatis untuk sel teks berlipat, catatan digabung melintasi kolom, dan pengaturan cetak lanskap muat satu halaman lebar.
 - K_Kesimpulan ditata ulang (kolom nomor sempit, kesimpulan lebar), perbaikan tautan temuan utama G_Kesimpulan (sebelumnya menampilkan teks), tanpa tanda pisah panjang, tanpa error rumus selain celah #N/A grafik yang disengaja.
+
+## 14. Loop otonom, iterasi 1 (1 Desember 2026): koreksi K147 diterapkan
+Biaya CCS Tanjung Jati B untuk dua unit 13 Mt: batas atas diubah dari USD 92,6 (kasus satu unit 6,5 Mt) ke 72,4 per tCO2 (ERIA Tabel 5.12); rentang menjadi 63,7 sampai 72,4. Biaya tahunan tengah turun dari USD 1.015,95 ke 884,65 juta; jumlah biaya tahunan lapis B energi dari USD 8.478,79 ke 8.347,49 juta (tanpa surya sisa dari 3,27 ke 3,14 miliar). Pengurangan emisi tetap 13 Mt. Alat baru `scripts/refresh_cache.py` menyegarkan nilai cache rumus pada lembar basis tanpa menyimpan ulang lewat LibreOffice.

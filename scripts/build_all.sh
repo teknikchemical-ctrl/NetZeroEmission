@@ -13,4 +13,5 @@ for p in $(ls scripts/patch_loop_*.py 2>/dev/null | sort); do python3 "$p" /tmp/
 python3 scripts/19_inventaris_sumber.py >/dev/null
 python3 scripts/20_catatan_sumber.py >/dev/null
 python3 scripts/13_assemble_model.py /home/user/NetZeroEmission/Indonesia_NZE_Data_Grafik_v2_LATEST.xlsx
+python3 scripts/refresh_cache.py
 python3 scripts/20_catatan_sumber.py | tail -1

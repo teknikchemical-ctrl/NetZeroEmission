@@ -116,7 +116,7 @@ def S_CCS():
        ('cap_em','Tangkapan kotor ERIA dibagi emisi unit 5 dan 6','C_Solusi_2030!E34/{em56}','fraksi','AC','hitungan sederhana; di atas 1 berarti asumsi pemanfaatan ERIA lebih tinggi dari estimasi GEM (K150)','calc'),
        ('c72','Biaya per tCO2, dua unit 13 Mt, pipa (batas atas yang sah)',72.4,'USD per tCO2','R','ERIA 2025 Tabel 5.12 (K147)','in'),
        ('c63','Biaya per tCO2, dua unit 13 Mt, kapal dan pipa darat',63.7,'USD per tCO2','R','ERIA 2025 Tabel 5.11','in'),
-       ('annk_lo','Biaya tahunan dikoreksi, rendah (USD juta per tahun)','C_Solusi_2030!E34*{c63}','USD juta per tahun','AC','hitungan sederhana (K147: 92,6 pada tabel di atas adalah kasus satu unit)','calc'),
+       ('annk_lo','Biaya tahunan dikoreksi, rendah (USD juta per tahun)','C_Solusi_2030!E34*{c63}','USD juta per tahun','AC','hitungan sederhana (K147 diterapkan: batas atas 72,4; 92,6 hanya kasus satu unit 6,5 Mt)','calc'),
        ('annk_hi','Biaya tahunan dikoreksi, tinggi (USD juta per tahun)','C_Solusi_2030!F34*{c72}','USD juta per tahun','AC','hitungan sederhana (K147)','calc'),
        ('dt','ERIA hlm. 27: CO2 per hari per unit pada beban nominal',19832,'tCO2 per hari','R','ERIA 2025 hlm. 27','in'),
        ('cf86','Faktor kapasitas model ERIA',0.86,'fraksi','R','ERIA 2025 hlm. 27','in'),
