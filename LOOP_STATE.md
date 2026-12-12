@@ -3,7 +3,7 @@
 Dimulai 1 Desember 2026. Aturan dan langkah: `LOOP_PROMPT.md`. Build: `bash scripts/build_all.sh`; QA: `python3 scripts/qa_scan.py`; push: `bash scripts/loop_push.sh "pesan"`.
 
 ## Fokus iterasi berikutnya
-Iterasi 25: Riau Tabel 33 sampai 36 (RO 2: rehabilitasi, pemangku) dan Tabel 52 sudah tercatat; lanjut RO 7 sampai 9 (Tabel 41, 43, 45) yang menyumbang luas terbesar pada Tabel 52 (RO 7: 27.365,71 dan 143.883,99 ha). Catat tabel tutupan dan lahan kritis per pemangku dengan pemeriksaan jumlah (patch_loop_020).
+Iterasi 26: butir 5 dan 7 dari antrean: ETP Bab 9 dan 10 (Tabel 10.1 sampai 10.6: pekerjaan berisiko, dampak fiskal provinsi) hanya sebagai konteks; lebih berguna: ETP Tabel 3.1 (urutan pensiun menurut tahun, hasil kerangka keputusan) dan Tabel 5.2 (alternatif dekarbonisasi PLTU: biaya dan pengurangan). Baca Tabel 5.2 dan 3.1, catat dengan patch_loop_021 dan periksa jumlah.
 
 Iterasi 5: lanjut butir 4 (FOLU). Renops Tabel 145 dan 146 sudah menjadi biaya pendanaan per ha per aksi (patch_loop_003, K173). Berikutnya: (a) pasangkan luas Tabel 145 dengan faktor emisi per aksi (BTR-1 Tabel 2-28 dan 2-29, Renops Tabel 111 dan 133 sampai 144) menjadi pengurangan per aksi 2030, bandingkan dengan jalur resmi CM1 dan CM2 FOLU; (b) tambahkan biaya per tCO2 per aksi FOLU di S_ lembar FOLU bila faktor bersumber; (c) bila proksi tetap menolak sumber web, tetap kerjakan dari berkas di sources/ dan papers/. Loop berjalan sampai 07.00 WIB (00.00 UTC 13 Des 2026) atas permintaan pengguna.
 
@@ -51,3 +51,4 @@ Iterasi 3: efisiensi energi (102 Mt sisa CM1, kontributor terbesar). Cari sumber
 - Iterasi 22 (12 Des 2026): patch_loop_018: Renops Tabel 135 (CM1 560.475 ha; BRGM 90,0 persen) dan Tabel 136 (net sink 1.889.578 ha; BRGM 55,1 persen; Kalimantan Tengah 37,4, Riau 30,5 persen). QA 9 dari 9; tanpa perubahan angka judul.
 - Iterasi 23 (12 Des 2026): tanpa angka baru; pembaruan antrean celah (CCS TJB: B7 surya adalah sisa, jadi pengurangan CCS hanya menggeser biaya; tidak ada tumpang tindih TJB dengan enam stasiun pensiun). Tanpa perubahan workbook.
 - Iterasi 24 (12 Des 2026): patch_loop_019: Riau RO 1 (Tabel 30 sampai 32): arahan 762,34 ha Kampar dan 6.557,44 ha Kerumutan (sekitar 0,7 persen sasaran nasional); hutan alam lahan mineral tersisa 2.016,39 ha; rekomendasi tambahan 554,98 ha. QA 9 dari 9; tanpa perubahan angka judul.
+- Iterasi 25 (12 Des 2026): patch_loop_020: Riau RO 7 (Tabel 41 dan 42: lahan kritis Kampar 27.360,63 dan Kerumutan 143.859,97 ha; potensi tambahan 171.249,70 ha = 67,6 persen Tabel 52) dan RO 9 (Tabel 45 hutan sekunder Kampar 9.645,2 ha); K186 salah cetak Tabel 45 (PBPH-HT tutupan lain 189.747,50 tercetak, hitungan 239,75). QA 9 dari 9; tanpa perubahan angka judul.
